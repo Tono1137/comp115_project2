@@ -12,19 +12,24 @@ screen_width = 800
 screen = pygame.display.set_mode((screen_width,screen_height))
 
 
+main_menu = True
+
 # load images
 
 bg = pygame.image.load('forest.jpeg')
 bg = pygame.transform.scale(bg,(bg.get_width(), bg.get_height()))
-
-
-
 # deer = pygame.image.load("deer.png").convert()
 # deer = pygame.transform.scale(deer,(deer.get_width()/3, deer.get_height()/3))
-
-
-
 # deer.set_colorkey((255,255,255))
+
+restart_img = pygame.image.load("restart_btn.png")
+
+start_img = pygame.image.load("start_btn.jpg")
+exit_img = pygame.image.load("exit_btn.jpg")
+start_img = pygame.transform.scale(start_img,(start_img.get_width()/3, start_img.get_height()/3))
+exit_img = pygame.transform.scale(exit_img,(exit_img.get_width()/3, exit_img.get_height()/3))
+
+
 
 
 
@@ -45,6 +50,39 @@ down = False
 
 
 tile_size = 40
+
+
+class Button():
+    def __init__(self, x ,y, image):
+        self.image = image
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+        self.clicked = False
+
+    def draw(self):
+        action = False
+        #get mouse position
+
+        pos = pygame.mouse.get_pos()
+
+        #check mouseover and click conditions
+
+        if self.rect.collidepoint(pos):
+            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False: #prevent holding button
+                action = True
+                self.clicked = True
+
+        if pygame.mouse.get_pressed()[0] == 0:    #resets the clicked value to allow the button to be clicked again
+            self.clicked = False
+
+
+
+
+        # draw button
+        screen.blit(self.image, self.rect)
+
+        return action
 
 class Player():
     def __init__(self, x, y):
@@ -156,6 +194,12 @@ player = Player(100, screen_height - 80)
 
 world = World(world_data)
 
+#create buttons
+restart_button = Button(screen_width // 2 - 50, screen_height // 2 +100, restart_img)
+
+start_button = Button(screen_width // 2 - 350, screen_height // 2, start_img)
+exit_button = Button(screen_width // 2 + 50, screen_height // 2, exit_img)
+
 
 while running:
     screen.fill((0,0,0))
@@ -163,11 +207,22 @@ while running:
     screen.blit(bg,(0,0))
 
     # screen.blit(deer,(x,y))
-    
+    if main_menu == True:
+        if exit_button.draw():
+            running = False
+        if start_button.draw():
+            main_menu = False
 
-    world.draw()
+    else:
 
-    player.update()
+        world.draw()
+
+        player.update()
+
+        #game over stuff
+        #if game_over == -1:
+            # if restart_button.draw():
+                # print("Reset")
 
 #
     # if right:
