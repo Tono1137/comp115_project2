@@ -8,7 +8,7 @@ There are 7 levels complete with hazards, coins and moving platforms
 Tutorial and some assets credited to: https://www.youtube.com/@CodingWithRuss
 
 # Controls:
-D = Right
-A = Left
-SPACE = Jump
+D = Right  
+A = Left  
+SPACE = Jump  
 Left Mouse Button = Start/Exit/Restart Button interaction
